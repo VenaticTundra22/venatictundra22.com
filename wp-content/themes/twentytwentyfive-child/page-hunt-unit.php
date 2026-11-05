@@ -180,7 +180,7 @@ Template Name: HUNT
         </div>
 
         <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px;">
-          <a class="btn btn-outline" href="https://github.com/VenaticTundra22/H.U.N.T---UNIT/blob/main/GUIDE_COMMANDES.md"
+          <a class="btn btn-outline" href="https://github.com/VenaticTundra22/H.U.N.T---UNIT/blob/main/README.md"
             target="_blank" rel="noopener noreferrer">
             <i class="fa-regular fa-file-lines"></i>
             Guide technique (readme.md)
