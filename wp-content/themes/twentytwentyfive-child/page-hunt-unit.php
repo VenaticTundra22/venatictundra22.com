@@ -8,6 +8,8 @@ Template Name: HUNT
 <head>
   <meta charset="<?php bloginfo( 'charset' ); ?>">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0c">
   <title>HUNT UNIT - Bot Discord</title>
   <meta name="description" content="Découvrez HUNT UNIT, un bot Discord sur-mesure, performant et 100% gratuit. La réponse fiable pour votre serveur.">
   <link rel="preconnect" href="https://fonts.googleapis.com">

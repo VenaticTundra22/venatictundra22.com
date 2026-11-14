@@ -37,13 +37,16 @@ Text Domain:  twentytwentyfive-child
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    background-color: var(--couleur-fond) !important;
 }
 
 body {
     margin: 0;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: var(--couleur-fond);
-    color: var(--couleur-texte);
+    background: var(--couleur-fond) !important;
+    background-color: var(--couleur-fond) !important;
+    color: var(--couleur-texte) !important;
     line-height: 1.5;
 }
 
@@ -101,12 +104,24 @@ header {
 
 nav {
     display: none;
-    gap: 1.5rem;
+    gap: 1.75rem;
 }
 
 nav a {
     font-size: 0.875rem;
     color: #c2c2c2;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1px;
+    background: var(--couleur-accent);
+    transition: width 0.25s;
 }
 
 nav a:hover,
@@ -114,9 +129,8 @@ nav a.actif {
     color: var(--couleur-texte);
 }
 
-.separateur {
-    color: #8a8a90;
-    font-size: 0.875rem;
+nav a:hover::after {
+    width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -225,7 +239,8 @@ nav a.actif {
 }
 
 .carte-projet {
-    display: block;
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--couleur-bordure);
     border-radius: var(--arrondi);
     background: var(--couleur-surface);
@@ -278,7 +293,8 @@ nav a.actif {
 
 .lien-projet {
     display: block;
-    margin-top: 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
     font-size: 0.75rem;
     color: var(--couleur-texte-discret);
     opacity: 0.8;
@@ -468,10 +484,21 @@ footer {
     gap: 1rem;
 }
 
+.pied-barre .logo {
+    flex: 1;
+}
+
 .liens-pied {
-    display: flex;
+    display: none;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .liens-pied {
+        display: flex;
+    }
 }
 
 .liens-pied a {
@@ -486,6 +513,8 @@ footer {
 }
 
 .copyright {
+    flex: 1;
+    text-align: right;
     font-size: 0.75rem;
     color: var(--couleur-texte-discret);
 }

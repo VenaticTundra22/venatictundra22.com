@@ -14,6 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b0b0c">
     <?php
     $meta_desc = get_bloginfo( 'description' );
     if ( is_front_page() ) {
@@ -29,18 +31,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 <header>
     <div class="conteneur entete-barre">
 
-        <a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+        <?php $prefixe_ancre = is_front_page() ? '' : esc_url( home_url( '/' ) ); ?>
+
+        <a class="logo" href="<?php echo $prefixe_ancre ? $prefixe_ancre : '#'; ?>">
             <span>VENA</span>
         </a>
 
         <nav aria-label="<?php esc_attr_e( 'Navigation principale', 'twentytwentyfive-child' ); ?>">
-            <a href="<?php echo esc_url( home_url( '/#projets' ) ); ?>"><?php esc_html_e( 'Projets', 'twentytwentyfive-child' ); ?></a>
-            <span class="separateur" aria-hidden="true">/</span>
-            <a href="<?php echo esc_url( home_url( '/#mes-outils' ) ); ?>"><?php esc_html_e( 'Outils', 'twentytwentyfive-child' ); ?></a>
-            <span class="separateur" aria-hidden="true">/</span>
-            <a href="<?php echo esc_url( home_url( '/#a-propos' ) ); ?>"><?php esc_html_e( 'À propos', 'twentytwentyfive-child' ); ?></a>
-            <span class="separateur" aria-hidden="true">/</span>
-            <a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Contact', 'twentytwentyfive-child' ); ?></a>        
+            <a href="<?php echo $prefixe_ancre; ?>#projets"><?php esc_html_e( 'Projets', 'twentytwentyfive-child' ); ?></a>
+            <a href="<?php echo $prefixe_ancre; ?>#mes-outils"><?php esc_html_e( 'Outils', 'twentytwentyfive-child' ); ?></a>
+            <a href="<?php echo $prefixe_ancre; ?>#a-propos"><?php esc_html_e( 'À propos', 'twentytwentyfive-child' ); ?></a>
+            <a href="<?php echo $prefixe_ancre; ?>#contact"><?php esc_html_e( 'Contact', 'twentytwentyfive-child' ); ?></a>
         </nav>
 
         <div class="actions-entete">

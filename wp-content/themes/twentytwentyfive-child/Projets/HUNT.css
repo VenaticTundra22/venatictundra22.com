@@ -1,5 +1,6 @@
 /* ============ Variables ============ */
 :root {
+  color-scheme: dark;
   --font-title: "Space Grotesk", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --color-bg: #0b0b0c;
@@ -28,6 +29,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
+  background-color: var(--color-bg);
 }
 
 body {

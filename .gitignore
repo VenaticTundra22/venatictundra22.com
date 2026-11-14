@@ -36,6 +36,7 @@ wp-content/index.php
 wp-content/languages/
 wp-content/litespeed/
 wp-content/.litespeed_conf.dat
+wp-content/.litespeed_conf.php
 
 # ---------------------------
 # WORDPRESS — Thèmes tiers

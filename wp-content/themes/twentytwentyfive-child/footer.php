@@ -12,15 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <footer>
     <div class="conteneur pied-barre">
+        <?php $prefixe_ancre = is_front_page() ? '' : esc_url( home_url( '/' ) ); ?>
 
-        <span class="logo"><span>VENA</span></span>
+        <a class="logo" href="<?php echo $prefixe_ancre ? $prefixe_ancre : '#'; ?>"><span>VENA</span></a>
 
         <nav class="liens-pied" aria-label="<?php esc_attr_e( 'Navigation pied de page', 'twentytwentyfive-child' ); ?>">
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Accueil', 'twentytwentyfive-child' ); ?></a>
-            <a href="<?php echo esc_url( home_url( '/#projets' ) ); ?>"><?php esc_html_e( 'Projets', 'twentytwentyfive-child' ); ?></a>
-            <a href="<?php echo esc_url( home_url( '/#mes-outils' ) ); ?>"><?php esc_html_e( 'Outils', 'twentytwentyfive-child' ); ?></a>
-            <a href="<?php echo esc_url( home_url( '/#a-propos' ) ); ?>"><?php esc_html_e( 'À propos', 'twentytwentyfive-child' ); ?></a>
-            <a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Contact', 'twentytwentyfive-child' ); ?></a>
+            <a href="<?php echo $prefixe_ancre ? $prefixe_ancre : '#'; ?>"><?php esc_html_e( 'Accueil', 'twentytwentyfive-child' ); ?></a>
+            <a href="<?php echo $prefixe_ancre; ?>#projets"><?php esc_html_e( 'Projets', 'twentytwentyfive-child' ); ?></a>
+            <a href="<?php echo $prefixe_ancre; ?>#mes-outils"><?php esc_html_e( 'Outils', 'twentytwentyfive-child' ); ?></a>
+            <a href="<?php echo $prefixe_ancre; ?>#a-propos"><?php esc_html_e( 'À propos', 'twentytwentyfive-child' ); ?></a>
+            <a href="<?php echo $prefixe_ancre; ?>#contact"><?php esc_html_e( 'Contact', 'twentytwentyfive-child' ); ?></a>
         </nav>
 
         <span class="copyright">
@@ -30,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     </div>
 </footer>
 
-<script>
+<script data-no-optimize="1" data-no-defer="1">
 /* Animation d'apparition au défilement */
 (function () {
     var els = document.querySelectorAll('.apparition');
@@ -46,7 +47,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 obs.unobserve(e.target);
             }
         });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.02, rootMargin: '0px 0px -10px 0px' });
     els.forEach(function (el) { obs.observe(el); });
 })();
 </script>
