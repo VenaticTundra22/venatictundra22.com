@@ -107,13 +107,13 @@ nav {
     gap: 1.75rem;
 }
 
-nav a {
+header nav a {
     font-size: 0.875rem;
     color: #c2c2c2;
     position: relative;
 }
 
-nav a::after {
+header nav a::after {
     content: "";
     position: absolute;
     left: 0;
@@ -124,12 +124,12 @@ nav a::after {
     transition: width 0.25s;
 }
 
-nav a:hover,
-nav a.actif {
+header nav a:hover,
+header nav a.actif {
     color: var(--couleur-texte);
 }
 
-nav a:hover::after {
+header nav a:hover::after {
     width: 100%;
 }
 

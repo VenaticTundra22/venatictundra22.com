@@ -2,6 +2,9 @@
 /*
 Template Name: HUNT
 */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -10,293 +13,431 @@ Template Name: HUNT
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0b0c">
-  <title>HUNT UNIT - Bot Discord</title>
-  <meta name="description" content="Découvrez HUNT UNIT, un bot Discord sur-mesure, performant et 100% gratuit. La réponse fiable pour votre serveur.">
+  <title>HUNT UNIT // Bot Discord</title>
+  <meta name="description" content="Présentation et architecture de H.U.N.T — UNIT : pourquoi et comment ce bot Discord modulaire (Node.js 20, Discord Components V2, Docker) a été pensé différemment des bots publics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="<?php echo get_stylesheet_directory_uri(); ?>/Projets/HUNT.css?v=<?php echo filemtime(get_stylesheet_directory() . '/Projets/HUNT.css'); ?>">
+  <link rel="stylesheet" href="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/Projets/HUNT.css?v=<?php echo esc_attr( filemtime( get_stylesheet_directory() . '/Projets/HUNT.css' ) ); ?>">
 </head>
 <body <?php body_class(); ?>>
 
-  <!-- En-tête (spécifique à cette page) -->
+  <!-- En-tête -->
   <header class="header-hunt">
     <div class="container header-hunt-bar">
-      <a class="header-hunt-back" href="<?php echo esc_url( home_url( '/' ) ); ?>">← Mon Site</a>
-      <span class="vertical-divider"></span>
-      <div class="brand-hunt">
-        <span class="brand-icon"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/bot-discord-64.webp" width="32" height="32" alt="Logo H.U.N.T - UNIT"></span>
-        <span class="brand-name">H.U.N.T <span>— UNIT</span></span>
+      <div class="header-logo-group">
+        <a class="header-logo-vena" href="<?php echo esc_url( home_url( '/' ) ); ?>">VENA</a>
+        <span class="header-logo-sep">/</span>
+        <a class="header-logo-hunt" href="#">H.U.N.T — UNIT</a>
       </div>
+
       <nav class="nav-hunt">
-        <a href="#profil">Profil</a>
-        <a href="#histoire">Histoire</a>
-        <a href="#code">Code</a>
+        <a href="#philosophie">Philosophie</a>
+        <a href="#code">Code &amp; Diffs</a>
+        <a href="#architecture">Architecture</a>
         <a href="#fonctions">Fonctions</a>
-        <a href="#politique">Politiques</a>
+        <a href="#deploiement">Open-Source</a>
       </nav>
-      <a class="btn btn-primary btn--disabled" aria-disabled="true">Déployer</a>
+
+      <div class="header-actions">
+        <a class="btn btn-primary" href="https://github.com/VenaticTundra22/H.U.N.T---UNIT" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="hero-hunt">
-    <div class="container">
-      <p class="eyebrow-text">UNITÉ D'AIDE // BOT DISCORD</p>
-      <h1 class="display-title">H.U.N.T <span class="title-accent">—</span> UNIT</h1>
-      <p class="hero-hunt-description">
-        Un bot Discord sur-mesure conçu pour être performant, qualitatif
-        et 100% gratuit. Une réponse fiable pour correspondre exactement à
-        vos besoins, sans fioritures.
-      </p>
-    </div>
+  <main>
 
-    <div class="profile-block" id="profil">
-      <div class="profile-banner">
-        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/bot-discord-banner-1436.webp"
-             srcset="<?php echo get_stylesheet_directory_uri(); ?>/assets/bot-discord-banner-900.webp 900w, <?php echo get_stylesheet_directory_uri(); ?>/assets/bot-discord-banner-1436.webp 1436w"
-             sizes="(max-width: 944px) calc(100vw - 64px), 880px"
-             width="1436" height="506" fetchpriority="high" alt="Bannière H.U.N.T - UNIT">
-      </div>
-      <div class="avatar-area">
-        <div class="avatar-frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <div class="avatar"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/bot-discord-208.webp" width="96" height="96" alt="Avatar H.U.N.T - UNIT"></div>
-          <div class="status-dot"></div>
+    <!-- Première partie : Présentation & Fiche technique -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+          <div class="hero-eyebrow">Bot Discord — Projet Personnel</div>
+          <h1>H.U.N.T <span>— UNIT</span></h1>
+          <div class="hero-subtitle">Helper Unit for Network Tasks</div>
+
+          <div class="hero-text">
+            <p>
+              <strong>H.U.N.T</strong> est né d'un besoin simple : avoir un bot Discord qui fait exactement ce que je veux
+              et de la manière dont je le veux, sans dépendre de bots tiers. Entre les bots payants qui brident les fonctions
+              les plus utiles et les bots gratuits qui ajoutent des dizaines de commandes superflues, aucun ne répondait
+              vraiment à mes besoins.
+            </p>
+            <p>
+              Développé sur mon temps libre, ce bot se place comme le complément direct
+              aux bots déjà installés comme DraftBot ou MEE6. Je n'ai pas l'ambition de le déployer publiquement : il tourne
+              en privé pour mon serveur et mon cercle proche, mais l'intégralité de son code est partagée en open-source sur GitHub.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/VenaticTundra22/H.U.N.T---UNIT" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github"></i> Code source GitHub
+            </a>
+            <a class="btn btn-outline" href="https://github.com/VenaticTundra22/H.U.N.T---UNIT/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+              <i class="fa-regular fa-file-lines"></i> Guide technique (readme.md)
+            </a>
+          </div>
         </div>
-        <div class="user-tag">
-          H.U.N.T&nbsp;-&nbsp;UNIT#7184 <span class="app-badge">APP</span>
-        </div>
-      </div>
-    </div>
 
-    <div class="main-grid">
-      <div class="panel">
-        <h2 class="display-title">Description</h2>
-        <p>
-          H.U.N.T (Helper Unit for Network Tasks) est un bot pensé pour la qualité et la performance.
-          Fini les bots usines à gaz ou les fonctionnalités payantes bloquées derrière un abonnement.
-          H.U.N.T se concentre sur l'essentiel : faire exactement ce dont vous avez besoin,
-          de la meilleure façon possible. Chaque fonction est développée pour être parfaite et 100% gratuite.
+        <aside class="spec-card">
+          <div class="spec-card-top">
+            <div class="spec-avatar">
+              <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/bot-discord-208.webp" width="52" height="52" alt="Avatar H.U.N.T - UNIT">
+            </div>
+            <div>
+              <div class="spec-bot-name">H.U.N.T - UNIT#7184 <span class="spec-badge">APP</span></div>
+              <div class="spec-status"><span class="spec-status-dot"></span> Instance privée (non déployée publiquement)</div>
+            </div>
+          </div>
 
-          <br> <br>
-
-          Ce projet est développé par un étudiant en informatique sur son temps libre
-          et n'a aucune ambition de devenir le bot numéro 1 le plus utilisé sur Discord.
-          Son seul objectif est d'être utile,
-          stable et de répondre parfaitement aux attentes de ceux qui l'utilisent.
-        </p>
-        <div class="tag-list">
-          <span class="tag-badge">100% GRATUIT</span>
-          <span class="tag-badge">SUR-MESURE</span>
-          <span class="tag-badge">ÉVOLUTIF</span>
-          <span class="tag-badge">QUALITÉ & PERFORMANCE</span>
-        </div>
-        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a class="btn btn-primary btn--disabled" aria-disabled="true">
-            <i class="fa-solid fa-arrow-down"></i>
-            Déployer sur mon serveur
-          </a>
-          <a class="btn btn-outline btn--disabled" aria-disabled="true">
-            <i class="fa-brands fa-discord"></i>
-            Serveur Support
-          </a>
-        </div>
-      </div>
-
-      <div class="logo-panel">
-        <span class="corner-label">UNIT.LOGO</span>
-        <span class="corner-label bottom-right">H.U.N.T // 7184</span>
-        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/HUNTXDISCORD-960.webp"
-             srcset="<?php echo get_stylesheet_directory_uri(); ?>/assets/HUNTXDISCORD-480.webp 480w, <?php echo get_stylesheet_directory_uri(); ?>/assets/HUNTXDISCORD-960.webp 960w"
-             sizes="(max-width: 880px) calc(100vw - 48px), 480px"
-             width="960" height="960" loading="lazy" alt="Logo H.U.N.T - UNIT en grand format">
-      </div>
-    </div>
-
-    <section class="section-hunt" id="histoire">
-      <div class="panel">
-        <h2 class="display-title">
-          Histoire du projet <span style="font-size: 12px; color: var(--color-text-muted);">au 15/03/2026</span>
-        </h2>
-
-        <p>
-          L'idée de H.U.N.T a émergé d'un besoin simple : pouvoir avoir un bot Discord qui fait exactement ce que
-          je veux et de la manière dont je le veux, sans avoir à passer par des bots tiers. Entre les bots payants
-          qui ne proposent pas des fonctions à la hauteur de leurs prix, et les bots gratuits qui proposent trop de
-          choses mais restent très limités, il fallait un bot qui soit parfait pour mes besoins.
-
-          <br> <br>
-
-          Le but avec H.U.N.T est de se placer comme le complément parfait aux bots déjà bien implémenté au sein de la
-          communauté discord comme Draftbot ou MEE6, qui proposent déjà un large panel de commandes et de venir
-          les compléter avec des commandes plus premium et personnalisable, tout en restant gratuit et open-source.
-
-          <br> <br>
-
-          Le bot ne propose a sa sortie que 2 fonctions : la création d'embeds personnalisés et l'envoi de plusieurs
-          embeds personnalisés d'un coup (le builder), avec la possibilité de mettre un message texte avant l'envoi des
-          embeds. <br>
-          Se sont les 2 commandes dont j'avais le plus besoin a se moment la pour simplement faire des messages plus
-          propres sur mon serveur.
-
-          <br> <br>
-
-          Je n'ai pour le moment pas l'ambition de deployer ce bot publiquement, il est pour le moment réservé a mon
-          serveur et a celui de mon cercle proche. 2 fonctionnalités seulement ne mérite pas un déploiement public,
-          mais qui sait ce que l'avenir nous réserve. <br>
-          Le projet est open-source, donc si vous souhaitez le deployer sur votre propre serveur, ou même reprendre le
-          code pour l'améliorer ou y ajouter des fonctionnalités, n'hesitez pas.
-        </p>
+          <ul class="spec-list">
+            <li class="spec-row"><span class="spec-key">Environnement</span><span>Node.js 20 (Alpine)</span></li>
+            <li class="spec-row"><span class="spec-key">Librairie</span><span>discord.js v14.27</span></li>
+            <li class="spec-row"><span class="spec-key">Protocole UI</span><span>Discord Components V2</span></li>
+            <li class="spec-row"><span class="spec-key">Base de données</span><span>Aucune (100 % en RAM)</span></li>
+            <li class="spec-row"><span class="spec-key">Hébergement</span><span>Docker non-root (512 Mo max)</span></li>
+            <li class="spec-row"><span class="spec-key">Licence</span><span>MIT (Open-Source)</span></li>
+          </ul>
+        </aside>
 
       </div>
     </section>
 
-    <section class="section-hunt" id="code">
-      <div class="panel">
-        <h2 class="display-title">Sous le capot</h2>
-        <p>
-          H.U.N.T est développé en utilisant les technologies modernes de l'écosystème Node.js pour garantir des
-          performances optimales et une réactivité sans faille. L'architecture du bot est pensée pour être légère,
-          modulaire et facilement maintenable, permettant d'ajouter de nouvelles fonctionnalités rapidement tout en
-          gardant une base de code propre et optimisée pour l'API de Discord.
-        </p>
-
-        <p style="color: var(--color-text-muted); font-size: 14.5px; line-height: 1.75; margin-top: 10px;">
-          • <strong>Hébergement Docker :</strong> Le bot est entièrement conteneurisé avec <strong>Docker</strong>, ce
-          qui assure un environnement d'exécution isolé, stable et un déploiement simplifié et portable sur n'importe
-          quelle machine ou service d'hébergement.
-          <br><br>
-          • <strong>Architecture Modulaire :</strong> Chaque commande slash possède son propre fichier dans le dossier
-          <span class="inline-code">/commands</span>. Le bot charge, met à jour et enregistre automatiquement toutes les commandes auprès de
-          l'API Discord au démarrage, évitant ainsi toute configuration manuelle fastidieuse.
-        </p>
-
-        <div class="tag-list" style="margin-top: 14px;">
-          <span class="tag-badge">Node.js</span>
-          <span class="tag-badge">Discord.js</span>
-          <span class="tag-badge">Docker</span>
-          <span class="tag-badge">Architecture Modulaire</span>
-        </div>
-
-        <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px;">
-          <a class="btn btn-outline" href="https://github.com/VenaticTundra22/H.U.N.T---UNIT/blob/main/README.md"
-            target="_blank" rel="noopener noreferrer">
-            <i class="fa-regular fa-file-lines"></i>
-            Guide technique (readme.md)
-          </a>
-          <a class="btn btn-outline" href="https://github.com/VenaticTundra22/H.U.N.T---UNIT" target="_blank"
-            rel="noopener noreferrer">
-            <i class="fa-brands fa-github"></i>
-            Code source GitHub
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-hunt" id="fonctions">
-      <div class="section-header">
-        <h3 class="display-title">Fonctions du bot</h3>
-        <span class="module-ref">MODULE_LIST // 03</span>
-      </div>
-      <div class="functions-grid">
-        <?php echo do_shortcode('[hunt_commandes]'); ?>
-      </div>
-    </section>
-
-    <section class="privacy-section" id="politique">
+    <!-- Section 01 : Philosophie & Comparaison -->
+    <section class="section-block" id="philosophie">
       <div class="container">
-        <div class="privacy-header">
-          <span class="eyebrow-text">LEGAL // POLITIQUES</span>
-          <h2 class="display-title">Nos Politiques</h2>
-          <p class="privacy-date">Dernière mise à jour : 09/10/2026</p>
-        </div>
+        <div class="section-eyebrow">01 // Philosophie &amp; Positionnement</div>
+        <h2 class="section-title">Comment H.U.N.T a été pensé par rapport aux autres bots</h2>
+        <p class="section-lead">
+          La plupart des serveurs Discord doivent jongler entre plusieurs bots gratuits bridés ou payer un abonnement mensuel juste pour
+          avoir des messages propres. H.U.N.T prend le contre-pied en se concentrant uniquement sur ce que les bots généralistes brident ou font mal.
+        </p>
 
-        <div class="privacy-grid">
-
-          <div class="privacy-card">
-            <div class="privacy-icon">🤖</div>
-            <h3 class="display-title">À propos du bot</h3>
-            <p>
-              <strong>H.U.N.T — UNIT</strong> est un bot Discord personnel développé et maintenu par
-              <strong>VenaticTundra22</strong>. Il s'agit d'un projet indépendant, non affilié à Discord Inc.,
-              fourni gratuitement sans aucune garantie de service continu.
-            </p>
-          </div>
-
-          <div class="privacy-card">
-            <div class="privacy-icon">📦</div>
-            <h3 class="display-title">Données collectées</h3>
-            <p>
-              Le bot traite uniquement les données nécessaires à l'exécution des commandes :
-              identifiants de serveur, de salons et d'utilisateurs (IDs Discord). Aucune donnée personnelle
-              n'est stockée de manière permanente. Les sauvegardes de serveur générées par
-              <span class="inline-code">/sauvegarder-serveur</span> sont transmises directement à l'administrateur
-              et ne sont jamais conservées côté serveur.
-            </p>
-          </div>
-
-          <div class="privacy-card">
-            <div class="privacy-icon">🔒</div>
-            <h3 class="display-title">Utilisation des données</h3>
-            <p>
-              Les données traitées par le bot ne sont ni vendues, ni partagées, ni transmises à
-              des tiers. Elles servent exclusivement au fonctionnement des commandes sur le serveur
-              Discord où elles sont émises, et ne sont pas conservées au-delà de la durée d'exécution
-              de la commande.
-            </p>
-          </div>
-
-          <div class="privacy-card">
-            <div class="privacy-icon">📜</div>
-            <h3 class="display-title">Conditions d'utilisation</h3>
-            <p>
-              H.U.N.T — UNIT est fourni gratuitement, « tel quel » et sans garantie. En l'utilisant, vous
-              vous engagez à respecter les <strong>conditions d'utilisation de Discord</strong> et à ne pas
-              détourner le bot à des fins abusives ou nuisibles (spam, harcèlement, ...). Tout usage abusif peut
-              entraîner son retrait de votre serveur. Je ne peux être tenu responsable d'une perte
-              de données ou d'une interruption de service.
-            </p>
-          </div>
-
-          <div class="privacy-card featured">
-            <div class="privacy-icon">⚠️</div>
-            <h3 class="display-title">Droit de retrait & arrêt du projet</h3>
-            <p>
-              Je me réserve le droit, <strong>à tout moment et sans préavis</strong>, de :
-            </p>
-            <ul>
-              <li>Suspendre ou arrêter définitivement le projet H.U.N.T — UNIT.</li>
-              <li>Faire quitter le bot de n'importe quel serveur Discord, pour quelque raison que ce soit.</li>
-              <li>Modifier, restreindre ou supprimer des fonctionnalités sans justification.</li>
+        <div class="philosophy-grid">
+          <div class="philo-card philo-card--negative">
+            <div class="philo-card-header">
+              <h3>Les bots publics généralistes</h3>
+              <span class="diff-pill-del">- Approche Standard</span>
+            </div>
+            <p>Des bots comme MEE6, Carl-bot ou DraftBot sont très bons pour les niveaux ou la modération de base, mais leur fonctionnement public impose vite des limites :</p>
+            <ul class="philo-list philo-list--del">
+              <li>- Envoi de multi-embeds ou personnalisation avancée bloqués derrière un abonnement payant</li>
+              <li>- Interfaces figées basées sur les anciens Embeds V1 avec tous les boutons empilés en bas</li>
+              <li>- Permissions Administrateur et Intents globaux exigés en permanence sur le serveur</li>
+              <li>- Sauvegardes de serveur stockées sur leurs propres bases de données externes</li>
             </ul>
-            <p>
-              En ajoutant ce bot à votre serveur, vous acceptez ces conditions et reconnaissez
-              qu'aucun niveau de disponibilité n'est garanti.
-            </p>
           </div>
 
+          <div class="philo-card philo-card--positive">
+            <div class="philo-card-header">
+              <h3>L'approche H.U.N.T — UNIT</h3>
+              <span class="diff-pill-add">+ Sur-Mesure</span>
+            </div>
+            <p>H.U.N.T ne cherche pas à refaire un système d'XP inutile : il vient <strong>compléter</strong> les bots existants avec des commandes soignées, gratuites et totalement maîtrisées :</p>
+            <ul class="philo-list philo-list--add">
+              <li>+ Constructeur multi-embeds (/builder) avec message d'en-tête et prévisualisation en direct</li>
+              <li>+ Utilisation des nouveaux Discord Components V2 (Container, Section, ButtonAccessory)</li>
+              <li>+ Un seul Intent activé (Guilds) : le bot ne lit ni les messages ni l'activité des membres</li>
+              <li>+ Sauvegarde et restauration sélective en fichier .json généré en mémoire vive (0 base de données)</li>
+            </ul>
+          </div>
         </div>
 
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Critère</th>
+                <th>Bots Publics (MEE6, Carl-bot, etc.)</th>
+                <th>H.U.N.T — UNIT (Instance Privée)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rôle sur le serveur</td>
+                <td class="cell-bad">- Usine à gaz « tout-en-un » avec options payantes</td>
+                <td class="cell-good">+ Complément ciblé, zéro fonction inutile</td>
+              </tr>
+              <tr>
+                <td>Rendu des panneaux &amp; rôles</td>
+                <td class="cell-bad">- Embed classique + grille de boutons entassés en bas</td>
+                <td class="cell-good">+ Discord Components V2 : bouton aligné en face de chaque rôle</td>
+              </tr>
+              <tr>
+                <td>Sauvegarde de serveur</td>
+                <td class="cell-bad">- Stockée chez un tiers, restauration globale rigide</td>
+                <td class="cell-good">+ Fichier .json téléchargeable et modifiable + import sélectif</td>
+              </tr>
+              <tr>
+                <td>Confidentialité &amp; Intents</td>
+                <td class="cell-bad">- Guilds + GuildMembers + GuildMessages + MessageContent</td>
+                <td class="cell-good">+ GatewayIntentBits.Guilds uniquement</td>
+              </tr>
+              <tr>
+                <td>Hébergement</td>
+                <td class="cell-bad">- Mutualisé sur des milliers de serveurs</td>
+                <td class="cell-good">+ Conteneur Docker isolé (Node 20 Alpine, 512 Mo RAM max)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 : Comparatifs de code (Rouge / Vert) -->
+    <section class="section-block" id="code">
+      <div class="container">
+        <div class="section-eyebrow">02 // Sous le capot (Git Diff)</div>
+        <h2 class="section-title">Choix techniques : Code classique vs Code H.U.N.T</h2>
+        <p class="section-lead">
+          Voici comment le bot a été codé concrètement par rapport aux bots traditionnels.
+          Les lignes sur <span class="diff-pill-del">fond rouge (-)</span> montrent l'approche classique et celles sur <span class="diff-pill-add">fond vert (+)</span> le code réel de H.U.N.T.
+        </p>
+
+        <div class="diff-showcase-list">
+
+          <!-- Diff 1 -->
+          <article class="diff-case">
+            <div class="diff-explanation">
+              <div class="diff-step-tag"><span>DIFF #01</span> Interface Utilisateur</div>
+              <h3>Des Embeds classiques aux nouveaux Discord Components V2</h3>
+              <p>Sur la plupart des bots, un panneau de rôles (<span class="inline-code">/reactionrole</span>) affiche un bloc de texte en haut, puis une rangée de boutons en bas. L'utilisateur doit chercher quel bouton correspond à quelle ligne.</p>
+              <p>Avec <strong>discord.js v14.27</strong>, H.U.N.T utilise les <strong>Components V2</strong> (<span class="inline-code">ContainerBuilder</span> et <span class="inline-code">SectionBuilder</span>) : chaque rôle a sa propre ligne avec sa description à gauche et son bouton directement aligné à droite.</p>
+            </div>
+
+            <div class="gh-code-box">
+              <div class="gh-code-header">
+                <span class="gh-file-path"><i class="fa-regular fa-file-code"></i> commands/reactionrole.js</span>
+                <div class="gh-diff-stat"><span class="add-count">+13</span><span class="del-count">-6</span></div>
+              </div>
+              <pre class="gh-code-body">
+<span class="line-del">- // Approche classique : texte et boutons séparés</span>
+<span class="line-del">- const embed = new EmbedBuilder()</span>
+<span class="line-del">-   .setTitle(config.title)</span>
+<span class="line-del">-   .setDescription(config.roles.map(r =&gt; r.description).join('\n'));</span>
+<span class="line-del">- const row = new ActionRowBuilder().addComponents(roleButtons);</span>
+<span class="line-del">- await interaction.reply({ embeds: [embed], components: [row] });</span>
+<span class="line-add">+ // Approche H.U.N.T : Components V2 (texte à gauche, bouton à droite)</span>
+<span class="line-add">+ const container = new ContainerBuilder().setAccentColor(color);</span>
+<span class="line-add">+ for (const role of config.roles) {</span>
+<span class="line-add">+   container.addSectionComponents(</span>
+<span class="line-add">+     new SectionBuilder()</span>
+<span class="line-add">+       .addTextDisplayComponents(new TextDisplayBuilder().setContent(role.desc))</span>
+<span class="line-add">+       .setButtonAccessory(btn)</span>
+<span class="line-add">+   );</span>
+<span class="line-add">+ }</span>
+<span class="line-add">+ await interaction.reply({</span>
+<span class="line-add">+   components: [container],</span>
+<span class="line-add">+   flags: [MessageFlags.IsComponentsV2],</span>
+<span class="line-add">+ });</span></pre>
+            </div>
+          </article>
+
+          <!-- Diff 2 -->
+          <article class="diff-case">
+            <div class="diff-explanation">
+              <div class="diff-step-tag"><span>DIFF #02</span> Architecture Modulaire</div>
+              <h3>Chargement automatique des commandes dans <span class="inline-code">index.js</span></h3>
+              <p>Beaucoup de bots deviennent difficiles à maintenir parce que chaque nouvelle commande oblige à modifier plusieurs fichiers et à rallonger un gros bloc <span class="inline-code">if / switch</span> dans le fichier principal.</p>
+              <p>Dans H.U.N.T, <strong>on ne touche jamais à <span class="inline-code">index.js</span></strong> pour ajouter une commande. Il scanne le dossier <span class="inline-code">/commands</span> au démarrage, vérifie que chaque fichier exporte <span class="inline-code">{ definition, handleInteraction }</span>, et synchronise tout seul les commandes auprès de l'API Discord.</p>
+            </div>
+
+            <div class="gh-code-box">
+              <div class="gh-code-header">
+                <span class="gh-file-path"><i class="fa-regular fa-file-code"></i> index.js</span>
+                <div class="gh-diff-stat"><span class="add-count">+11</span><span class="del-count">-6</span></div>
+              </div>
+              <pre class="gh-code-body">
+<span class="line-del">- // Routage manuel à modifier à chaque nouvelle commande</span>
+<span class="line-del">- client.on('interactionCreate', async (interaction) =&gt; {</span>
+<span class="line-del">-   if (interaction.commandName === 'help') return handleHelp(interaction);</span>
+<span class="line-del">-   if (interaction.commandName === 'embed') return handleEmbed(interaction);</span>
+<span class="line-del">-   if (interaction.commandName === 'clear') return handleClear(interaction);</span>
+<span class="line-del">- });</span>
+<span class="line-add">+ // Auto-chargement de chaque fichier /commands/*.js</span>
+<span class="line-add">+ for (const file of commandFiles) {</span>
+<span class="line-add">+   const cmd = require(path.join(commandsDir, file));</span>
+<span class="line-add">+   if (!cmd.definition || !cmd.handleInteraction) continue;</span>
+<span class="line-add">+   commandModules.set(cmd.definition.name, cmd);</span>
+<span class="line-add">+ }</span>
+<span class="line-add">+ // Synchronisation auto : instantanée en DEV (GUILD_ID) ou globale en PROD</span>
+<span class="line-add">+ const route = GUILD_ID</span>
+<span class="line-add">+   ? Routes.applicationGuildCommands(client.user.id, GUILD_ID)</span>
+<span class="line-add">+   : Routes.applicationCommands(client.user.id);</span>
+<span class="line-add">+ await rest.put(route, { body: commandsJSON });</span></pre>
+            </div>
+          </article>
+
+          <!-- Diff 3 -->
+          <article class="diff-case">
+            <div class="diff-explanation">
+              <div class="diff-step-tag"><span>DIFF #03</span> Zéro Base de Données</div>
+              <h3>Sauvegardes de serveur : Fichier JSON en RAM vs Stockage externe</h3>
+              <p>Les bots de sauvegarde classiques stockent la configuration de votre serveur (rôles, salons, permissions) sur leur propre base de données et restaurent tout d'un bloc sans vous laisser la main.</p>
+              <p>Avec <span class="inline-code">/sauvegarder-serveur</span> et <span class="inline-code">/importer-serveur</span>, H.U.N.T génère un fichier <span class="inline-code">.json</span> directement en mémoire vive (<span class="inline-code">Buffer.from()</span>) et l'envoie en message éphémère à l'administrateur. Rien n'est conservé côté serveur, et le fichier JSON peut être modifié à la main avant d'être réimporté.</p>
+            </div>
+
+            <div class="gh-code-box">
+              <div class="gh-code-header">
+                <span class="gh-file-path"><i class="fa-regular fa-file-code"></i> commands/sauvgarder serveur.js</span>
+                <div class="gh-diff-stat"><span class="add-count">+10</span><span class="del-count">-3</span></div>
+              </div>
+              <pre class="gh-code-body">
+<span class="line-del">- // Bots publics : sauvegarde stockée sur une base de données tierce</span>
+<span class="line-del">- await ExternalCloudDB.saveGuildSnapshot(interaction.guild.id, backupData);</span>
+<span class="line-del">- await interaction.reply('Sauvegarde stockée sur nos serveurs.');</span>
+<span class="line-add">+ // Approche H.U.N.T : génération en RAM &amp; envoi éphémère (0 stockage serveur)</span>
+<span class="line-add">+ const jsonString = JSON.stringify(backupData, null, 2);</span>
+<span class="line-add">+ const buffer = Buffer.from(jsonString, 'utf-8');</span>
+<span class="line-add">+ const attachment = new AttachmentBuilder(buffer, {</span>
+<span class="line-add">+   name: `backup-${safeGuildName}-${Date.now()}.json`,</span>
+<span class="line-add">+ });</span>
+<span class="line-add">+ await interaction.editReply({</span>
+<span class="line-add">+   files: [attachment],</span>
+<span class="line-add">+   flags: [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral],</span>
+<span class="line-add">+ });</span></pre>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03 : Arborescence & Conteneurisation -->
+    <section class="section-block" id="architecture">
+      <div class="container">
+        <div class="section-eyebrow">03 // Arborescence &amp; Conteneurisation</div>
+        <h2 class="section-title">Structure du projet &amp; isolation Docker</h2>
+        <p class="section-lead">
+          Le dépôt est organisé pour pouvoir créer une nouvelle commande en quelques minutes à partir du dossier <span class="inline-code">/templates</span>,
+          tout en tournant dans un conteneur Alpine léger et sécurisé.
+        </p>
+
+        <div class="arch-grid">
+          <div class="repo-tree-card">
+            <div class="gh-code-header">
+              <span class="gh-file-path"><i class="fa-solid fa-folder-tree"></i> VenaticTundra22/H.U.N.T---UNIT</span>
+              <span>main</span>
+            </div>
+            <ul class="repo-tree-list">
+              <li class="repo-tree-row"><span><i class="fa-solid fa-folder"></i> commands/</span><span class="tree-desc">Les commandes slash (1 fichier = 1 commande)</span></li>
+              <li class="repo-tree-row"><span><i class="fa-solid fa-folder"></i> templates/</span><span class="tree-desc">3 modèles prêts à copier (simple, buttons, modal)</span></li>
+              <li class="repo-tree-row"><span><i class="fa-solid fa-folder"></i> utils/</span><span class="tree-desc">Fonctions partagées (embedHelper.js, validateColor)</span></li>
+              <li class="repo-tree-row"><span><i class="fa-brands fa-js"></i> index.js</span><span class="tree-desc">Point d'entrée (chargement auto &amp; routage global)</span></li>
+              <li class="repo-tree-row"><span><i class="fa-brands fa-docker"></i> Dockerfile</span><span class="tree-desc">Image Node 20 Alpine (utilisateur non-root node)</span></li>
+              <li class="repo-tree-row"><span><i class="fa-solid fa-cubes"></i> docker-compose.yml</span><span class="tree-desc">Limites CPU (0.50) / RAM (512M) &amp; no-new-privileges</span></li>
+              <li class="repo-tree-row"><span><i class="fa-regular fa-file-lines"></i> README.md</span><span class="tree-desc">Documentation complète &amp; guide Components V2</span></li>
+            </ul>
+          </div>
+
+          <div class="gh-code-box">
+            <div class="gh-code-header">
+              <span class="gh-file-path"><i class="fa-brands fa-docker"></i> Dockerfile &amp; docker-compose.yml</span>
+              <div class="gh-diff-stat"><span class="add-count">+9</span><span class="del-count">-4</span></div>
+            </div>
+            <pre class="gh-code-body">
+<span class="line-del">- # Conteneur Node par défaut (lourd, exécution en root, RAM non bornée)</span>
+<span class="line-del">- FROM node:latest</span>
+<span class="line-del">- RUN npm install</span>
+<span class="line-del">- CMD ["node", "index.js"]</span>
+<span class="line-add">+ # Image Alpine minimale, dépendances prod uniquement &amp; utilisateur non-root</span>
+<span class="line-add">+ FROM node:20-alpine</span>
+<span class="line-add">+ ENV NODE_ENV=production</span>
+<span class="line-add">+ COPY --chown=node:node package*.json ./</span>
+<span class="line-add">+ RUN npm install --omit=dev</span>
+<span class="line-add">+ COPY --chown=node:node . .</span>
+<span class="line-add">+ USER node</span>
+<span class="line-add">+ CMD ["node", "--max-old-space-size=256", "index.js"]</span>
+<span class="line-add">+ # + security_opt: [no-new-privileges:true] (0.50 CPU / 512M max)</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04 : Fonctions du bot -->
+    <section class="section-block" id="fonctions">
+      <div class="container">
+        <div class="section-eyebrow">04 // Fonctions du bot</div>
+        <h2 class="section-title">Les commandes disponibles</h2>
+        <p class="section-lead">Chaque fonction répond à un besoin concret d'administration ou de mise en forme sur le serveur.</p>
+
+        <div class="functions-grid">
+          <?php echo do_shortcode( '[hunt_commandes]' ); ?>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05 : Open-Source & Auto-hébergement -->
+    <section class="section-block" id="deploiement">
+      <div class="container">
+        <div class="section-eyebrow">05 // Code Open-Source (MIT)</div>
+        <h2 class="section-title">Récupérer le code ou lancer votre propre instance</h2>
+
+        <div class="deploy-grid">
+          <div class="deploy-card">
+            <div>
+              <h3>Pourquoi partager le code plutôt qu'un lien d'invitation ?</h3>
+              <p style="margin-top: 0.65rem;">
+                Garder mon instance de <strong>H.U.N.T — UNIT</strong> privée m'évite d'avoir à gérer de l'hébergement à grande échelle.
+                En contrepartie, tout le projet est ouvert sous licence <strong>MIT</strong> :
+                vous pouvez cloner le dépôt pour héberger votre propre bot en quelques secondes avec Docker, ou simplement piocher
+                dans les commandes et les templates pour vos propres projets.
+              </p>
+            </div>
+            <div class="deploy-actions">
+              <a class="btn btn-primary" href="https://github.com/VenaticTundra22/H.U.N.T---UNIT" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i> Voir le dépôt GitHub
+              </a>
+              <a class="btn btn-outline" href="https://github.com/VenaticTundra22/H.U.N.T---UNIT/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+                <i class="fa-regular fa-file-lines"></i> Lire le README.md
+              </a>
+            </div>
+          </div>
+
+          <div class="gh-code-box">
+            <div class="gh-code-header">
+              <span class="gh-file-path"><i class="fa-solid fa-terminal"></i> Déploiement rapide avec Docker Compose</span>
+              <span>bash</span>
+            </div>
+            <pre class="gh-code-body">
+<span class="line-comment"># 1. Cloner le dépôt et préparer la configuration</span>
+<span>$ git clone https://github.com/VenaticTundra22/H.U.N.T---UNIT.git</span>
+<span>$ cd H.U.N.T---UNIT &amp;&amp; cp .env.example .env</span>
+
+<span class="line-comment"># 2. Renseigner DISCORD_TOKEN dans .env puis lancer le conteneur</span>
+<span class="line-add">+ docker compose up -d --build</span></pre>
+          </div>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Pied de page (spécifique à cette page) -->
+  <!-- Pied de page -->
   <footer class="footer-hunt">
-    <div class="footer-hunt-bar">
-      <p class="footer-hunt-text">H.U.N.T — UNIT // HELPER UNIT FOR NETWORK TASKS</p>
-      <div class="footer-links">
-        <a href="#profil">Profil</a>
-        <a href="#histoire">Histoire</a>
-        <a href="#code">Code</a>
-        <a href="#fonctions">Fonctions</a>
-        <a href="#politique">Politiques</a>
+    <div class="container footer-hunt-bar">
+      <div class="header-logo-group footer-brand">
+        <a class="header-logo-vena" href="<?php echo esc_url( home_url( '/' ) ); ?>">VENA</a>
+        <span class="header-logo-sep">/</span>
+        <a class="header-logo-hunt" href="#">H.U.N.T — UNIT</a>
       </div>
-      <a class="footer-hunt-back" href="<?php echo esc_url( home_url( '/' ) ); ?>">← Retour à l'accueil</a>
+
+      <nav class="footer-links">
+        <a href="#philosophie">Philosophie</a>
+        <a href="#code">Code &amp; Diffs</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#fonctions">Fonctions</a>
+        <a href="#deploiement">Open-Source</a>
+      </nav>
+
+      <span class="footer-copy">
+        &copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> VenaticTundra22
+      </span>
     </div>
   </footer>
 
